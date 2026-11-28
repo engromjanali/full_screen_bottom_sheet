@@ -1,3 +1,9 @@
+## 1.1.2
+
+- The sheet now follows `minExtent`, `maxExtent` and `controller` changes, and
+  refreshes its full-screen state after a rotation or window resize.
+- The default close and back buttons now have localized tooltips.
+
 ## 1.1.1
 
 - Added demo recordings to the README: the sheet expanding into a full-screen
