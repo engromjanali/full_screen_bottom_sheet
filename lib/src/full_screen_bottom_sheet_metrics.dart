@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// A live snapshot of how far an [FullScreenBottomSheet] is opened.
+/// A live snapshot of how far a `FullScreenBottomSheet` is opened.
 ///
 /// Passed to every builder on the sheet so headers, footers and content can
 /// react to the sheet growing from a partial sheet into a full-screen page.

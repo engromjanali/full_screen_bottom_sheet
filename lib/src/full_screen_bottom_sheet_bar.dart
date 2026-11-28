@@ -182,6 +182,7 @@ class FullScreenBottomSheetBar extends StatelessWidget {
         centerMiddle: centerTitle,
         leading: pageLeading ?? IconButton(
           icon: const Icon(Icons.arrow_back),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => _close(context),
         ),
         middle: titleWidget,
@@ -260,15 +261,18 @@ class _CloseButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      customBorder: const CircleBorder(),
-      child: Container(
-        width: 32,
-        height: 32,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: theme.colorScheme.surfaceContainerHighest),
-        child: Icon(Icons.close, size: 18, color: theme.colorScheme.onSurfaceVariant),
+    return Tooltip(
+      message: MaterialLocalizations.of(context).closeButtonTooltip,
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 32,
+          height: 32,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: theme.colorScheme.surfaceContainerHighest),
+          child: Icon(Icons.close, size: 18, color: theme.colorScheme.onSurfaceVariant),
+        ),
       ),
     );
   }

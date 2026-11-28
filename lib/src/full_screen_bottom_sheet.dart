@@ -205,6 +205,31 @@ class _FullScreenBottomSheetState extends State<FullScreenBottomSheet> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Depending on the size makes rotation and window resizes reach us; the
+    // metrics are refreshed after the frame so listeners are not notified
+    // while the tree is building.
+    MediaQuery.sizeOf(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _metrics.value.screenSize.isEmpty) return;
+      _handleExtent(_metrics.value.extent);
+    });
+  }
+
+  @override
+  void didUpdateWidget(FullScreenBottomSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.minExtent != widget.minExtent || oldWidget.maxExtent != widget.maxExtent) {
+      _metrics.value = _metrics.value.copyWith(minExtent: widget.minExtent, maxExtent: widget.maxExtent);
+    }
+    if (oldWidget.controller != widget.controller && widget.controller != null) {
+      _internalController?.dispose();
+      _internalController = null;
+    }
+  }
+
+  @override
   void dispose() {
     _metrics.dispose();
     _internalController?.dispose();
@@ -367,9 +392,13 @@ class _MeasureHeight extends StatefulWidget {
 
 class _MeasureHeightState extends State<_MeasureHeight> {
   final GlobalKey _key = GlobalKey();
+  bool _reportScheduled = false;
 
   void _report() {
+    if (_reportScheduled) return;
+    _reportScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _reportScheduled = false;
       if (!mounted) return;
       final double? height = (_key.currentContext?.findRenderObject() as RenderBox?)?.size.height;
       if (height != null) widget.onChanged(height);
